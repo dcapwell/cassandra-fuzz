@@ -371,6 +371,7 @@ public interface RandomSource {
         return pick(values, 0, values.size());
     }
 
+    @SuppressWarnings("ArgumentSelectionDefectChecker")
     default <T> T pick(List<T> values, int offset, int length) {
         Objects.checkFromIndexSize(offset, length, values.size());
         if (length == 1) return values.get(offset);
